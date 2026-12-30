@@ -301,6 +301,33 @@ body::after{width:500px;height:500px;right:-210px;top:40%;
   background:var(--g);color:#04210a;padding:3px 8px;border-radius:100px;font-weight:700}
 .feature-teaser .txt p{margin-top:8px;color:var(--m);font-size:13.5px;max-width:440px;line-height:1.6}
 
+/* Pleonektema book shelf */
+.book-shelf{margin-top:20px;scroll-margin-top:calc(var(--nav) + 20px);background:linear-gradient(135deg,rgba(95,224,0,.1),var(--panel) 58%);
+  backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);border-radius:20px;
+  padding:34px 30px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 70px -40px rgba(95,224,0,.45)}
+.book-shelf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:24px}
+.book-shelf-head h3{font-family:"Space Grotesk";font-weight:700;font-size:clamp(22px,3vw,29px);letter-spacing:-.4px}
+.book-shelf-head p{color:var(--m);font-size:13.5px;line-height:1.6;max-width:480px;margin-top:8px}
+.book-shelf-head .new{font-family:"Space Mono";font-size:9px;letter-spacing:.1em;background:var(--g);
+  color:#04210a;padding:3px 8px;border-radius:100px;font-weight:700;vertical-align:middle;margin-left:7px}
+.book-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.book-card{min-height:152px;padding:20px;border:1px solid var(--line-s);border-radius:14px;
+  background:rgba(5,7,6,.36);display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+  transition:border-color .3s,transform .3s,background .3s}
+.book-card.available:hover{border-color:var(--line);transform:translateY(-3px);background:rgba(95,224,0,.07)}
+.book-card.locked{opacity:.62}
+.book-card .book-kicker{font-family:"Space Mono";font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--gb)}
+.book-card h4{font-family:"Space Grotesk";font-size:16px;line-height:1.3;margin-top:7px}
+.book-card .book-sub{color:var(--m);font-size:12.5px;line-height:1.45;margin-top:5px}
+.book-action{display:inline-flex;align-items:center;gap:7px;width:max-content;font-size:12px;text-decoration:none;color:var(--gb)}
+.book-action svg{width:14px;height:14px}
+.book-action:hover{text-decoration:underline;text-underline-offset:3px}
+.book-locked{display:inline-flex;align-items:center;gap:7px;color:var(--m2);font-family:"Space Mono";font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.book-locked svg{width:14px;height:14px;stroke:var(--m2)}
+@media(max-width:640px){
+  .book-shelf{padding:28px 20px}.book-shelf-head{display:block}.book-grid{grid-template-columns:1fr}
+}
+
 .tc{background:var(--panel);backdrop-filter:blur(18px) saturate(140%);
   border:1px solid var(--line-s);border-radius:15px;padding:24px 20px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
@@ -570,16 +597,68 @@ body::after{width:500px;height:500px;right:-210px;top:40%;
       </div>
     </div>
 
-    <!-- Pleonektema teaser -->
-    <div class="feature-teaser" id="pleonektema" style="margin-top:20px" data-r>
-      <div class="txt">
-        <h3>Pleonektema <span class="new">NEW</span></h3>
-        <p>Discover Mustard Academy's newest featured offering and take the next step in your learning journey.</p>
+    <!-- Pleonektema books -->
+    <div class="book-shelf" id="pleonektema" data-r>
+      <div class="book-shelf-head">
+        <div>
+          <span class="eyebrow">Pleonektema <span class="new">NEW</span></span>
+          <h3>Books for sharper market thinking</h3>
+          <p>Explore Mustard Academy's trading and financial-market research series. Available books can be purchased now; upcoming titles will unlock as they are released.</p>
+        </div>
       </div>
-      <a href="#join" class="btn btn-fill btn-sm">
-        Explore Pleonektema
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#04210a" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
+      <div class="book-grid">
+        <article class="book-card available">
+          <div>
+            <span class="book-kicker">Available now</span>
+            <h4>Introduction to Trading — Book 1</h4>
+            <p class="book-sub">Crypto</p>
+          </div>
+          <a class="book-action" href="https://selar.com/86fee8aj08" target="_blank" rel="noopener noreferrer">
+            Purchase on Selar
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </article>
+        <article class="book-card locked" aria-label="Introduction to Trading Book 2, locked">
+          <div>
+            <span class="book-kicker">Coming soon</span>
+            <h4>Introduction to Trading — Book 2</h4>
+            <p class="book-sub">Forex, Stocks and Indices</p>
+          </div>
+          <span class="book-locked"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Locked</span>
+        </article>
+        <article class="book-card locked" aria-label="Analytical Methods of the Financial Markets Book 1, locked">
+          <div>
+            <span class="book-kicker">Coming soon</span>
+            <h4>Analytical Methods of the Financial Markets — Book 1</h4>
+            <p class="book-sub">Fundamental methods of financial market research and analysis</p>
+          </div>
+          <span class="book-locked"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Locked</span>
+        </article>
+        <article class="book-card locked" aria-label="Analytical Methods of the Financial Markets Book 2, locked">
+          <div>
+            <span class="book-kicker">Coming soon</span>
+            <h4>Analytical Methods of the Financial Markets — Book 2</h4>
+            <p class="book-sub">Technical analysis of the financial markets</p>
+          </div>
+          <span class="book-locked"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Locked</span>
+        </article>
+        <article class="book-card locked" aria-label="Analytical Methods of the Financial Markets Book 3, locked">
+          <div>
+            <span class="book-kicker">Coming soon</span>
+            <h4>Analytical Methods of the Financial Markets — Book 3</h4>
+            <p class="book-sub">Risk management and trade planning</p>
+          </div>
+          <span class="book-locked"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Locked</span>
+        </article>
+        <article class="book-card locked" aria-label="Agentic Trading, locked">
+          <div>
+            <span class="book-kicker">Coming soon</span>
+            <h4>Agentic Trading</h4>
+            <p class="book-sub">Applications of automation and artificial intelligence in the financial markets</p>
+          </div>
+          <span class="book-locked"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Locked</span>
+        </article>
+      </div>
     </div>
   </div>
 </section>
